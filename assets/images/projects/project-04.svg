@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#f7f1e7"/>
+  <g font-family="Arial, sans-serif" fill="#282322">
+    <text x="63" y="84" font-size="32" font-weight="800" letter-spacing="-1.5">perspectiva</text>
+    <text x="765" y="77" font-size="15">O conceito</text><text x="902" y="77" font-size="15">Experiência</text>
+    <circle cx="1105" cy="71" r="24" fill="#ed754e"/>
+    <path d="M1092 71h26M1105 58v26" stroke="#fff" stroke-width="2"/>
+    <text x="64" y="215" font-size="16" letter-spacing="3">O PRÓXIMO COMEÇA COM UMA IDEIA.</text>
+    <g font-size="112" font-weight="800" letter-spacing="-7"><text x="58" y="350">Dê vida</text><text x="58" y="462">ao próximo.</text></g>
+    <text x="64" y="547" font-size="22" fill="#77716a">Um novo olhar para o que</text><text x="64" y="581" font-size="22" fill="#77716a">ainda pode acontecer.</text>
+    <rect x="64" y="631" width="197" height="57" rx="29" fill="#ed754e"/>
+    <text x="93" y="666" font-size="17" fill="#fff">Comece a explorar</text>
+    <circle cx="901" cy="436" r="218" fill="#f2bba8"/>
+    <path d="m889 211 187 109-187 110-187-110z" fill="#c3b2df"/>
+    <path d="m702 320 187 110v219L702 540z" fill="#8c71b6"/>
+    <path d="m889 430 187-110v220L889 649z" fill="#a68ace"/>
+    <path d="m797 375 92 55v219l-92-54z" fill="#ab95cd"/>
+    <path d="m889 211 94 55-187 110-94-56z" fill="#d5c6e8"/>
+    <path d="M64 774h1072" stroke="#ccc4b9"/>
+    <text x="64" y="818" font-size="16" fill="#77716a">Landing page · Direção de arte · Interface</text>
+    <text x="64" y="862" font-size="14" fill="#92877c" letter-spacing="2">CONCEITO VISUAL / VYBE</text>
+  </g>
+</svg>

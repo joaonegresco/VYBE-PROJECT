@@ -1,0 +1,14 @@
+{
+  "name": "vybe-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional e portfólio VYBE em HTML, CSS e JavaScript.",
+  "scripts": {
+    "dev": "node scripts/serve.cjs",
+    "start": "node scripts/serve.cjs",
+    "check": "node scripts/check.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

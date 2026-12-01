@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#c4d4b6"/><stop offset="1" stop-color="#47655e"/></linearGradient><linearGradient id="light"><stop stop-color="#e4ead6"/><stop offset="1" stop-color="#789789"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="#102b29"/>
+  <g fill="#e7e9d8" font-family="Arial, sans-serif">
+    <text x="65" y="82" font-size="29" font-weight="800" letter-spacing="-1">forma.</text>
+    <g font-size="15" fill="#acbdb0"><text x="741" y="76">Sobre</text><text x="843" y="76">Projetos</text><text x="976" y="76">Contato</text></g>
+    <path d="M64 118h1072" stroke="#4a6258"/>
+    <text x="64" y="201" font-size="15" letter-spacing="3" fill="#b9c9ae">DESENHANDO NOVAS CONEXÕES</text>
+    <g font-family="Georgia, serif" font-size="88" letter-spacing="-4"><text x="62" y="320">Espaço para</text><text x="62" y="417">novas ideias.</text></g>
+    <text x="66" y="493" font-size="21" fill="#b6c8bc">Uma presença que reflete</text>
+    <text x="66" y="526" font-size="21" fill="#b6c8bc">o que torna cada marca única.</text>
+    <path d="M65 598h190" stroke="#d8e3cc"/>
+    <text x="65" y="584" font-size="17">Explore as possibilidades</text>
+    <rect x="662" y="175" width="474" height="536" rx="235" fill="url(#glass)"/>
+    <path d="M724 706V397a175 175 0 0 1 350 0v309" fill="#1b3a34"/>
+    <path d="M778 707V402a121 121 0 0 1 242 0v305" fill="url(#light)"/>
+    <path d="M834 707V410a65 65 0 0 1 130 0v297" fill="#36564a"/>
+    <path d="M889 706V411" stroke="#e7edd9" stroke-width="2"/>
+    <path d="M662 711h474" stroke="#adc3aa"/>
+    <path d="M64 762h1072" stroke="#4a6258"/>
+    <text x="64" y="806" font-size="16" fill="#b6c8bc">Institucional · Estratégia · Desenvolvimento</text>
+    <text x="64" y="853" font-size="14" letter-spacing="2" fill="#7e9d8e">CONCEITO VISUAL / VYBE</text>
+    <text x="1054" y="853" font-size="15" fill="#b6c8bc">2026</text>
+  </g>
+</svg>

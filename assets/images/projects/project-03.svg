@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="surface" x2="1" y2="1"><stop stop-color="#ded9f8"/><stop offset="1" stop-color="#b7b0e1"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#surface)"/>
+  <rect x="62" y="83" width="1076" height="719" rx="22" fill="#faf9ff"/>
+  <path d="M276 83v719" stroke="#e1dff0"/>
+  <g font-family="Arial, sans-serif" fill="#27213e">
+    <text x="95" y="143" font-size="28" font-weight="800" letter-spacing="-1">flow.</text>
+    <rect x="83" y="199" width="172" height="47" rx="10" fill="#e5dfff"/>
+    <g font-size="15"><text x="104" y="228">Visão geral</text><text x="104" y="283" fill="#8a839d">Meus projetos</text><text x="104" y="334" fill="#8a839d">Atividades</text><text x="104" y="385" fill="#8a839d">Meu espaço</text></g>
+    <circle cx="114" cy="746" r="16" fill="#a895dc"/><text x="143" y="751" font-size="13">Meu perfil</text>
+    <text x="319" y="144" font-size="14" fill="#928ba4">SEU ESPAÇO DE CRIAÇÃO</text>
+    <text x="319" y="195" font-size="34" font-weight="700" letter-spacing="-1">Tudo flui melhor aqui.</text>
+    <rect x="319" y="232" width="244" height="119" rx="14" fill="#eae5ff"/>
+    <rect x="580" y="232" width="244" height="119" rx="14" fill="#e7f1eb"/>
+    <rect x="841" y="232" width="244" height="119" rx="14" fill="#f7ebdc"/>
+    <g font-size="15" fill="#797286"><text x="341" y="267">Ideias em movimento</text><text x="602" y="267">Criação em equipe</text><text x="863" y="267">Novas possibilidades</text></g>
+    <g font-size="34" font-weight="700"><text x="341" y="321">Explore</text><text x="602" y="321">Conecte</text><text x="863" y="321">Crie</text></g>
+    <rect x="319" y="374" width="505" height="302" rx="14" fill="#fff" stroke="#e6e2ef"/>
+    <text x="342" y="411" font-size="18" font-weight="700">Seu ritmo criativo</text>
+    <g stroke="#eeebf4"><path d="M343 464h456M343 519h456M343 574h456M343 629h456"/></g>
+    <path d="M344 606c30 0 47-92 83-73s40 21 69-38 48 8 72-17 45 39 72-16 47-22 67-44 53 10 91-12" fill="none" stroke="#8c70d6" stroke-width="5" stroke-linecap="round"/>
+    <rect x="841" y="374" width="244" height="302" rx="14" fill="#fff" stroke="#e6e2ef"/>
+    <text x="862" y="411" font-size="18" font-weight="700">Em equilíbrio</text>
+    <circle cx="963" cy="528" r="69" fill="none" stroke="#eeebf4" stroke-width="21"/>
+    <circle cx="963" cy="528" r="69" fill="none" stroke="#9a81dd" stroke-width="21" stroke-dasharray="290 500" transform="rotate(-90 963 528)"/>
+    <text x="932" y="537" font-size="22" font-weight="700">flow</text>
+    <text x="319" y="748" font-size="14" fill="#958ca6" letter-spacing="2">INTERFACE CONCEITUAL / VYBE</text>
+  </g>
+</svg>

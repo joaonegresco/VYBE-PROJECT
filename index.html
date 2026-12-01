@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>VYBE — Design e desenvolvimento</title>
+    <meta name="description" content="Conheça a VYBE: design, desenvolvimento e projetos digitais com identidade, clareza e atenção aos detalhes.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3EV%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/effects.css">
+    <link rel="stylesheet" href="assets/css/projects.css">
+    <link rel="stylesheet" href="assets/css/preloader.css">
+    <script src="assets/js/bootstrap.js"></script>
+    <script defer src="assets/js/preloader.js"></script>
+    <script defer src="assets/js/metallic-paint.js"></script>
+    <script defer src="assets/js/scroll-effects.js"></script>
+    <script defer src="assets/js/carousel-renderer.js"></script>
+    <script defer src="assets/js/flex-carousel.js"></script>
+    <script defer src="assets/js/app.js"></script>
+  </head>
+  <body>
+    <div class="preloader" role="status" aria-live="polite">
+      <canvas class="preloader__canvas" aria-hidden="true"></canvas>
+      <p class="preloader__word" aria-hidden="true">VYBE</p>
+      <span class="sr-only">Carregando VYBE.</span>
+    </div>
+    <div id="top" class="page">
+      <header class="nav" data-reveal>
+        <a class="nav__brand" href="#top" aria-label="VYBE — início">
+          <svg class="stroke-text" viewBox="0 0 116 49" aria-hidden="true">
+            <text x="0" y="38">V</text>
+            <text x="28" y="38">Y</text>
+            <text x="55" y="38">B</text>
+            <text x="83" y="38">E</text>
+          </svg>
+        </a>
+        <nav class="nav__links" aria-label="Principal">
+          <a class="nav__link" href="#sobre">Sobre</a>
+          <a class="nav__link" href="#projetos">Projetos</a>
+          <a class="nav__link" href="#arquivo">Arquivo</a>
+          <a class="cta" href="#contato">Vamos conversar</a>
+        </nav>
+      </header>
+      <nav class="float" aria-label="Menu flutuante">
+        <a class="nav__link" href="#sobre">Sobre</a>
+        <a class="nav__link" href="#projetos">Projetos</a>
+        <a class="nav__link" href="#arquivo">Arquivo</a>
+        <a class="cta" href="#contato">Vamos conversar</a>
+      </nav>
+      <main>
+        <section class="hero" id="inicio">
+          <div class="hero__bg" aria-hidden="true"></div>
+          <p class="hero__intro" data-reveal>
+            Olá, somos a
+            <strong>VYBE</strong>
+            . Criamos projetos e protótipos de sites para a sua empresa ou investimentos que convertem, simplificam e escalam.
+          </p>
+          <h1 aria-label="Projetos, design e sites sob medida" class="hero__title" data-reveal data-parallax="-0.06">
+            <span class="marquee" aria-hidden="true">
+              <span class="marquee__group">
+                <span class="tech-word" data-tech-text="Projetos">Projetos</span>
+                <span class="tech-word out" data-tech-text="Design">Design</span>
+                <span class="tech-word" data-tech-text="& Sites">&amp; Sites</span>
+                <span class="tech-word out" data-tech-text="Sob medida">Sob medida</span>
+              </span>
+            </span>
+          </h1>
+          <div class="stats" data-reveal aria-hidden="true">
+            <div class="marquee">
+              <div class="marquee__group"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+          <div class="hero__foot" data-reveal>
+            <span>Pixel a pixel</span>
+            <span class="scroll">
+              Role
+              <i aria-hidden="true"></i>
+            </span>
+          </div>
+        </section>
+        <section class="about" id="sobre" aria-labelledby="about-heading">
+          <div class="about__header"> <p class="about__eyebrow">Sobre a VYBE</p> <p class="about__caption">Aprender. Criar. Evoluir.</p> </div>
+          <h2 class="about__title" id="about-heading" data-scroll-float>Começando agora.<br> Pensando além.</h2>
+          <div class="about__body">
+            <div class="about__aside"><span class="about__monogram" aria-hidden="true">V.</span><p>Curiosidade no processo.<br>Cuidado em cada detalhe.</p></div>
+            <div class="about__copy">
+              <p class="about__statement" data-scroll-reveal>
+                Somos estudantes iniciantes na área, com muita habilidade e conhecimento em design e desenvolvimento. Transformamos ideias em sites com identidade, clareza e atenção aos detalhes.
+              </p>
+              <p class="about__detail" data-scroll-reveal>
+                Estamos construindo nossa trajetória com estudo, prática e criatividade. Em cada projeto, buscamos aprender mais, encontrar boas soluções e criar experiências que façam sentido para quem usa.
+              </p>
+            </div>
+          </div>
+          <div class="about__values" aria-label="Nosso jeito de criar"><span>Design com intenção</span><span>Código com cuidado</span><span>Evolução constante</span></div>
+        </section>
+        <section class="projects" id="projetos" aria-labelledby="projects-heading">
+          <div class="projects__header"> <p class="projects__eyebrow">Projetos</p> <p class="projects__caption">Da primeira ideia ao último detalhe.</p> </div>
+          <div class="projects__intro">
+            <h2 class="projects__title" id="projects-heading" data-scroll-float>Ideias em<br> movimento.</h2>
+            <p class="projects__description" data-scroll-reveal>
+              Cada projeto é uma oportunidade de unir criatividade e tecnologia. Exploramos formas, experiências e soluções para criar sites que expressem a identidade de cada ideia.
+            </p>
+          </div>
+          <div class="project-carousel" role="region" aria-roledescription="carrossel" aria-label="Projetos da VYBE">
+            <div class="project-carousel__stage" tabindex="0" aria-label="Carrossel de imagens. Arraste para explorar e clique na imagem para ampliar. Use as teclas esquerda e direita para navegar.">
+              <canvas class="project-carousel__canvas" aria-hidden="true"></canvas>
+              <div class="project-carousel__track">
+                <button class="project-card" type="button" data-title="Projeto editorial">
+                  <img src="assets/images/projects/project-01.svg" width="1200" height="900" alt="Prévia demonstrativa de um projeto editorial" decoding="async">
+                  <span class="sr-only">Ver Projeto editorial</span>
+                </button>
+                <button class="project-card" type="button" data-title="Presença digital">
+                  <img src="assets/images/projects/project-02.svg" width="1200" height="900" alt="Prévia demonstrativa de um site institucional" decoding="async">
+                  <span class="sr-only">Ver Presença digital</span>
+                </button>
+                <button class="project-card" type="button" data-title="Experiência de produto">
+                  <img src="assets/images/projects/project-03.svg" width="1200" height="900" alt="Prévia demonstrativa de uma interface de produto" decoding="async">
+                  <span class="sr-only">Ver Experiência de produto</span>
+                </button>
+                <button class="project-card" type="button" data-title="Uma nova perspectiva">
+                  <img src="assets/images/projects/project-04.svg" width="1200" height="900" alt="Prévia demonstrativa de uma landing page" decoding="async">
+                  <span class="sr-only">Ver Uma nova perspectiva</span>
+                </button>
+              </div>
+              <div class="project-carousel__caption"> <h3 class="project-carousel__title">Projeto editorial</h3> <span class="project-carousel__counter" aria-hidden="true">01 / 04</span> </div>
+            </div>
+            <span class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </section>
+      </main>
+      <footer class="brand-footer" aria-label="VYBE">
+        <p class="brand-footer__label">Ferramentas que dão forma às ideias.</p>
+        <div class="logo-loop" role="region" aria-label="Ferramentas e tecnologias">
+          <div class="logo-loop__track">
+            <ul class="logo-loop__group">
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 2h-5a5 5 0 0 0 0 10h5zm0 10h-5a5 5 0 0 0 0 10h5zm0 10h-5a5 5 0 1 0 5 5zm0-20h5a5 5 0 1 1 0 10h-5z" stroke-width="2"/>
+                  <circle cx="21" cy="17" r="5" stroke-width="2"/>
+                </svg>
+                <span>Figma</span>
+              </li>
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <g transform="translate(16 16)" stroke-width="1.5">
+                    <ellipse rx="15" ry="5.7"/>
+                    <ellipse rx="15" ry="5.7" transform="rotate(60)"/>
+                    <ellipse rx="15" ry="5.7" transform="rotate(120)"/>
+                    <circle r="2.5" fill="currentColor" stroke="none"/>
+                  </g>
+                </svg>
+                <span>React</span>
+              </li>
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect x="2" y="2" width="28" height="28" rx="3" fill="currentColor" stroke="none"/>
+                  <path d="M15 11v12c0 5-7 5-7 1m17-10c-6-5-10 3-3 5s4 10-3 5" stroke="var(--bg)" stroke-width="2.5"/>
+                </svg>
+                <span>JavaScript</span>
+              </li>
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="m4 2 2.5 26L16 31l9.5-3L28 2z" stroke-width="2"/>
+                  <path d="M23 8H10l.6 7h11l-.6 8-5 1.5-5-1.5-.3-4" stroke-width="2"/>
+                </svg>
+                <span>HTML5</span>
+              </li>
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="m4 2 2.5 26L16 31l9.5-3L28 2z" stroke-width="2"/>
+                  <path d="M10 8h13l-.6 7H11m10.6 0-.6 8-5 1.5-5-1.5-.3-4" stroke-width="2"/>
+                </svg>
+                <span>CSS3</span>
+              </li>
+              <li class="logo-loop__item">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M31 8 21 24h-9l4-8h-.3L10 24H1l6-16h8l-3 9h.2L19 8h6l-3 9h.2l3.8-9z" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>Webflow</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <a class="metal-wordmark" href="#top" aria-label="VYBE — voltar ao início">
+          <svg class="metal-wordmark__fallback" viewBox="0 0 900 280" aria-hidden="true">
+            <defs>
+              <linearGradient id="vybe-chrome" x1="0" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#26324b"/>
+                <stop offset=".2" stop-color="#edf3ff"/>
+                <stop offset=".38" stop-color="#566580"/>
+                <stop offset=".44" stop-color="#f7faff"/>
+                <stop offset=".5" stop-color="#1c2943"/>
+                <stop offset=".78" stop-color="#cdd9f0"/>
+                <stop offset="1" stop-color="#3c4e70"/>
+              </linearGradient>
+            </defs>
+            <text x="450" y="244" text-anchor="middle" font-size="310" textLength="836" lengthAdjust="spacingAndGlyphs" fill="url(#vybe-chrome)">VYBE</text>
+          </svg>
+          <canvas aria-hidden="true"></canvas>
+        </a>
+        <div class="brand-footer__bottom"><span>VYBE · Pixel a pixel.</span><a href="#top">Voltar ao topo</a></div>
+      </footer>
+    </div>
+    <canvas class="swarm-canvas" aria-hidden="true"></canvas>
+  </body>
+</html>
