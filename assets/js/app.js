@@ -264,27 +264,36 @@
     let width = 0, height = 0, ratio = 1, raf = 0, last = 0, lastMove = -10000;
     let enabled = finePointer.matches && !motion.matches;
     let initialized = false, obstacle = null;
+    let dirty = null;
+    const clearInk = () => {
+      if (dirty) ctx.clearRect(dirty.x, dirty.y, dirty.width, dirty.height);
+      dirty = null;
+    };
     const pointer = { x: 0, y: 0, vx: 0, vy: 0 };
     const dots = Array.from({ length: settings.swarm.count }, (_, i) => ({
       x: 0, y: 0, vx: 0, vy: 0, phase: i * 2.39996, radius: 10 + (i % 19) * 1.7, size: .7 + (i % 7) * .19
     }));
     const resize = () => {
       width = innerWidth; height = innerHeight; ratio = Math.min(devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+      canvas.width = enabled ? Math.round(width * ratio) : 1;
+      canvas.height = enabled ? Math.round(height * ratio) : 1;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      dirty = null;
     };
     const frame = now => {
       raf = 0;
-      if (!enabled || document.hidden) { ctx.clearRect(0, 0, width, height); return; }
+      if (!enabled || document.hidden) { clearInk(); return; }
       const idle = now - lastMove;
       const opacity = Math.max(0, Math.min(1, (2200 - idle) / 700));
-      ctx.clearRect(0, 0, width, height);
+      clearInk();
       if (opacity === 0) { last = 0; return; }
       const dt = Math.min(2, (now - (last || now - 16.67)) / 16.67);
       last = now;
       ctx.fillStyle = ctx.strokeStyle = settings.swarm.color;
       ctx.lineWidth = .65;
       ctx.globalAlpha = opacity * .65;
+      const damping = Math.pow(.87, dt);
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
       for (let i = 0; i < dots.length; i++) {
         const dot = dots[i];
         const angle = dot.phase + now * .0011;
@@ -320,12 +329,20 @@
             dot.vy += dy / length * 1.1 * dt;
           }
         }
-        dot.vx *= Math.pow(.87, dt); dot.vy *= Math.pow(.87, dt);
+        dot.vx *= damping; dot.vy *= damping;
         const oldX = dot.x, oldY = dot.y;
         dot.x += dot.vx * dt; dot.y += dot.vy * dt;
         ctx.beginPath(); ctx.moveTo(oldX, oldY); ctx.lineTo(dot.x, dot.y); ctx.stroke();
         ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2); ctx.fill();
+        left = Math.min(left, oldX - dot.size, dot.x - dot.size);
+        right = Math.max(right, oldX + dot.size, dot.x + dot.size);
+        top = Math.min(top, oldY - dot.size, dot.y - dot.size);
+        bottom = Math.max(bottom, oldY + dot.size, dot.y + dot.size);
       }
+      // Clear only the ink from this frame next time, including antialias margins.
+      const x = Math.max(0, Math.floor(left - 4)), y = Math.max(0, Math.floor(top - 4));
+      const x1 = Math.min(width, Math.ceil(right + 4)), y1 = Math.min(height, Math.ceil(bottom + 4));
+      if (x1 > x && y1 > y) dirty = { x, y, width: x1 - x, height: y1 - y };
       pointer.vx *= .85; pointer.vy *= .85;
       raf = requestAnimationFrame(frame);
     };
@@ -346,7 +363,7 @@
     }, { passive: true });
     addEventListener('scroll', () => { obstacle = null; }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { lastMove = performance.now() - 1650; });
-    const update = () => { enabled = finePointer.matches && !motion.matches; initialized = false; ctx.clearRect(0, 0, width, height); wake(); };
+    const update = () => { enabled = finePointer.matches && !motion.matches; initialized = false; resize(); wake(); };
     finePointer.addEventListener('change', update);
     motion.addEventListener('change', update);
     document.addEventListener('visibilitychange', () => { last = 0; wake(); });

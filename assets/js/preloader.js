@@ -23,6 +23,14 @@
   let last = 0;
   let frame = 0;
   let leaving = false;
+  const colorCache = new Map();
+  const dispose = () => {
+    overlay.remove();
+    particles = [];
+    colorCache.clear();
+    canvas.width = canvas.height = 1;
+    motion.removeEventListener?.('change', onMotionChange);
+  };
 
   const leave = () => {
     if (leaving) return;
@@ -32,7 +40,7 @@
     document.removeEventListener('visibilitychange', visibility);
     overlay.classList.add('is-leaving');
     setTimeout(() => window.finishVybePreload?.(), motion.matches ? 0 : 580);
-    setTimeout(() => overlay.remove(), motion.matches ? 80 : 1080);
+    setTimeout(dispose, motion.matches ? 80 : 1080);
   };
 
   function resize() {
@@ -84,7 +92,7 @@
         tx: point.x, ty: point.y,
         x: width / 2 + Math.cos(angle) * radius,
         y: height / 2 + Math.sin(angle) * radius * .7,
-        phase: angle, delay: random * 420,
+        phase: angle, sinPhase: Math.sin(angle), cosPhase: Math.cos(angle), delay: random * 420,
         size: .65 + random * 1.6,
         color: palette[i % palette.length]
       };
@@ -99,19 +107,24 @@
     elapsed += last ? Math.min(now - last, 60) : 16.67;
     last = now;
     ctx.clearRect(0, 0, width, height);
+    const solid = smooth(clamp01((elapsed - 2750) / 450));
+    ctx.globalAlpha = clamp01(elapsed / 260) * (1 - solid * .75);
+    const sinX = Math.sin(elapsed * .0014), cosX = Math.cos(elapsed * .0014);
+    const sinY = Math.sin(elapsed * .0012), cosY = Math.cos(elapsed * .0012);
     for (const particle of particles) {
       const progress = smooth(clamp01((elapsed - 260 - particle.delay) / (2300 - particle.delay)));
       const remaining = 1 - progress;
       const curl = Math.sin(progress * Math.PI) * 48;
-      const x = particle.x + (particle.tx - particle.x) * progress + Math.sin(particle.phase + elapsed * .0014) * curl;
-      const y = particle.y + (particle.ty - particle.y) * progress + Math.cos(particle.phase + elapsed * .0012) * curl;
+      const x = particle.x + (particle.tx - particle.x) * progress + (particle.sinPhase * cosX + particle.cosPhase * sinX) * curl;
+      const y = particle.y + (particle.ty - particle.y) * progress + (particle.cosPhase * cosY - particle.sinPhase * sinY) * curl;
       const white = smooth(clamp01((progress - .25) / .75));
       const r = Math.round(particle.color[0] + (255 - particle.color[0]) * white);
       const g = Math.round(particle.color[1] + (255 - particle.color[1]) * white);
       const b = Math.round(particle.color[2] + (255 - particle.color[2]) * white);
-      const solid = smooth(clamp01((elapsed - 2750) / 450));
-      ctx.globalAlpha = clamp01(elapsed / 260) * (1 - solid * .75);
-      ctx.fillStyle = `rgb(${r} ${g} ${b})`;
+      const colorKey = (r << 16) | (g << 8) | b;
+      let color = colorCache.get(colorKey);
+      if (color === undefined) { color = `rgb(${r} ${g} ${b})`; colorCache.set(colorKey, color); }
+      ctx.fillStyle = color;
       const size = particle.size * (.6 + remaining * .4);
       ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
     }
@@ -134,9 +147,10 @@
     cancelAnimationFrame(frame);
     removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', visibility);
-    overlay.remove();
+    dispose();
   }, { once: true });
-  motion.addEventListener('change', () => { if (motion.matches) leave(); });
+  const onMotionChange = () => { if (motion.matches) leave(); };
+  motion.addEventListener('change', onMotionChange);
 
   const start = async () => {
     if (!ctx || motion.matches) {

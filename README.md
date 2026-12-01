@@ -62,6 +62,8 @@ Os links Arquivo e Contato estão reservados para seções futuras.
 
 ## Verificar
 
+As otimizações de desempenho reutilizam texturas e objetos de desenho, evitam repetir estilos que já estão aplicados e limitam a limpeza dos canvases às áreas necessárias. Os buffers temporários do pré-load e da preparação do logo metálico são liberados após o uso. A estrutura, o CSS, os shaders, as quantidades de partículas, as durações e as resoluções dos efeitos foram preservados.
+
 ```sh
 npm run check
 ```

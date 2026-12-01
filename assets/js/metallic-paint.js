@@ -4,6 +4,20 @@
  * Original visual model: Paper Liquid Metal. See THIRD_PARTY_NOTICES.txt.
  * The renderer, text layout and lifecycle below are adapted for buildless HTML.
  */
+function getVybeMetalScissor(width, height, imageWidth, imageHeight, bounds, scale) {
+  if (bounds[2] < bounds[0]) return [0, 0, 0, 0];
+  const aspect = imageWidth / imageHeight;
+  const boxH = Math.min(width / aspect, height) * scale;
+  const boxW = boxH * aspect;
+  const left = (width - boxW) / 2, top = (height - boxH) / 2;
+  const margin = 8 + 2 * boxH / imageHeight;
+  const x0 = Math.max(0, Math.floor((left + bounds[0] / imageWidth * boxW - margin) / 2) * 2);
+  const x1 = Math.min(width, Math.ceil((left + (bounds[2] + 1) / imageWidth * boxW + margin) / 2) * 2);
+  const y0 = Math.max(0, Math.floor((height - top - (bounds[3] + 1) / imageHeight * boxH - margin) / 2) * 2);
+  const y1 = Math.min(height, Math.ceil((height - top - bounds[1] / imageHeight * boxH + margin) / 2) * 2);
+  return [x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0)];
+}
+
 async function createVybeMetal(host, options, motion) {
   const canvas = host.querySelector('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -214,8 +228,16 @@ async function createVybeMetal(host, options, motion) {
   sc.putImageData(pixels,0,0);
   ctx.clearRect(0,0,source.width,source.height); ctx.drawImage(small,0,0,source.width,source.height);
   const packed=ctx.getImageData(0,0,source.width,source.height);
+  const bounds = [source.width, source.height, -1, -1];
   for(let i=0;i<packed.data.length;i+=4) {
     packed.data[i+1]=original.data[i+3]; packed.data[i+2]=255; packed.data[i+3]=255;
+    if (original.data[i+3]) {
+      const pixel = i / 4, x = pixel % source.width, y = Math.floor(pixel / source.width);
+      if (x < bounds[0]) bounds[0] = x;
+      if (y < bounds[1]) bounds[1] = y;
+      if (x > bounds[2]) bounds[2] = x;
+      if (y > bounds[3]) bounds[3] = y;
+    }
   }
   if (gl.isContextLost()) return;
   const texture=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -228,19 +250,34 @@ async function createVybeMetal(host, options, motion) {
   gl.uniform1f(uniforms.u_scale,options.scale); gl.uniform1f(uniforms.u_softness,options.softness);
   gl.uniform1f(uniforms.u_repetition,options.density); gl.uniform1f(uniforms.u_dispersion,options.dispersion);
   gl.uniform1f(uniforms.u_distortion,options.distortion); gl.uniform1f(uniforms.u_contour,options.edgeBend); gl.uniform1f(uniforms.u_angle,options.angle);
+  const imageWidth = source.width, imageHeight = source.height;
+  // Pixel data has been uploaded; these temporary 2D buffers are no longer used.
+  source.width = source.height = 1;
+  small.width = small.height = 1;
+  ctx = null;
   let frame=0, visible=false, lost=false, last=0, time=0, reveal=motion.matches?1:0;
   const pointer={x:0,y:0,targetX:0,targetY:0};
+  let scissor = [0, 0, 0, 0];
   const resize=() => {
     let dpr=Math.min(devicePixelRatio||1,2);
     const pixels=host.clientWidth*host.clientHeight*dpr*dpr;
     if(pixels>2800000) dpr*=Math.sqrt(2800000/pixels);
-    canvas.width=Math.max(1,Math.round(host.clientWidth*dpr)); canvas.height=Math.max(1,Math.round(host.clientHeight*dpr));
+    const width = Math.max(1,Math.round(host.clientWidth*dpr)), height = Math.max(1,Math.round(host.clientHeight*dpr));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(uniforms.u_resolution,canvas.width,canvas.height);
+    scissor = getVybeMetalScissor(width, height, imageWidth, imageHeight, bounds, options.scale);
   };
   const draw=() => {
     gl.useProgram(program); gl.bindVertexArray(vao);
     gl.uniform1f(uniforms.u_time,time); gl.uniform2f(uniforms.u_tilt,pointer.x,pointer.y);
-    gl.uniform1f(uniforms.u_reveal,reveal); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    gl.uniform1f(uniforms.u_reveal,reveal);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (scissor[2] && scissor[3]) {
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(...scissor);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      gl.disable(gl.SCISSOR_TEST);
+    }
   };
   const tick=now => {
     frame=0;

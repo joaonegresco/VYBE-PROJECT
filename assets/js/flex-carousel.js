@@ -75,6 +75,8 @@ function initFlexCarousels(motion) {
     let intro = motion.matches ? 1 : 0;
     let drag = null;
     let instances = [];
+    const draws = [];
+    const drawPool = [];
     let wheelTimer = 0;
 
     const announce = index => { status.textContent = `${index + 1} de ${items.length}: ${items[index].title}`; };
@@ -159,7 +161,8 @@ function initFlexCarousels(motion) {
       const focusEase = ease(focusAmount);
       const zoom = focus.index >= 0 ? focusScale(focus.index) : 1;
       const repeats = Math.ceil(width / layout.loop) + 1;
-      const draws = [];
+      draws.length = 0;
+      let drawCount = 0;
       items.forEach((item, index) => {
         const cardW = layout.widths[index];
         const base = VYBECarouselMath.wrap(layout.centers[index] - position, layout.loop);
@@ -184,11 +187,16 @@ function initFlexCarousels(motion) {
           const cw = cardW * scale;
           const ch = layout.cardH * scale;
           if (alpha < .001 || x + cw / 2 < -40 || x - cw / 2 > width + 40) continue;
-          draws.push({ index, rel, x, y: height / 2 + (1 - rise) * height * .62, cw, ch, alpha });
+          const draw = drawPool[drawCount] || (drawPool[drawCount] = {});
+          drawCount++;
+          draw.index = index; draw.rel = rel; draw.x = x;
+          draw.y = height / 2 + (1 - rise) * height * .62;
+          draw.cw = cw; draw.ch = ch; draw.alpha = alpha;
+          draws.push(draw);
         }
       });
       draws.sort((a, b) => Math.abs(b.rel) - Math.abs(a.rel));
-      instances = [];
+      instances.length = 0;
       draws.forEach(draw => {
         const image = items[draw.index].image;
         if (!image.naturalWidth) return;
@@ -198,7 +206,9 @@ function initFlexCarousels(motion) {
         const sx = (image.naturalWidth - sw) / 2 + shift * (image.naturalWidth - sw) * .5;
         ctx.globalAlpha = draw.alpha;
         ctx.drawImage(image, sx, (image.naturalHeight - sh) / 2, sw, sh, draw.x - draw.cw / 2, draw.y - draw.ch / 2, draw.cw, draw.ch);
-        instances.push({ index: draw.index, left: draw.x - draw.cw / 2, right: draw.x + draw.cw / 2, top: draw.y - draw.ch / 2, bottom: draw.y + draw.ch / 2 });
+        draw.left = draw.x - draw.cw / 2; draw.right = draw.x + draw.cw / 2;
+        draw.top = draw.y - draw.ch / 2; draw.bottom = draw.y + draw.ch / 2;
+        instances.push(draw);
       });
       ctx.globalAlpha = 1;
       try {
@@ -248,8 +258,10 @@ function initFlexCarousels(motion) {
       track.style.paddingRight = `${Math.max(16, (width - layout.widths.at(-1)) / 2)}px`;
       dpr = Math.min(devicePixelRatio || 1, 1.75);
       if (width * height * dpr * dpr > 2500000) dpr *= Math.sqrt(2500000 / (width * height * dpr * dpr));
-      scene.width = Math.max(1, Math.round(width * dpr));
-      scene.height = Math.max(1, Math.round(height * dpr));
+      const sceneWidth = Math.max(1, Math.round(width * dpr));
+      const sceneHeight = Math.max(1, Math.round(height * dpr));
+      if (scene.width !== sceneWidth) scene.width = sceneWidth;
+      if (scene.height !== sceneHeight) scene.height = sceneHeight;
       if (!enhanced && focus.target && focus.index >= 0) root.style.setProperty('--project-focus-scale', focusScale(focus.index).toFixed(4));
       wake();
     };
@@ -286,9 +298,9 @@ function initFlexCarousels(motion) {
       if (!drag.focused) stage.classList.add('is-dragging');
     });
     stage.addEventListener('pointermove', event => {
-      const box = stage.getBoundingClientRect();
-      const px = event.clientX - box.left, py = event.clientY - box.top;
       if (!drag) {
+        const box = stage.getBoundingClientRect();
+        const px = event.clientX - box.left, py = event.clientY - box.top;
         stage.classList.toggle('is-over-image', enhanced && instances.some(item => px >= item.left && px <= item.right && py >= item.top && py <= item.bottom));
         return;
       }

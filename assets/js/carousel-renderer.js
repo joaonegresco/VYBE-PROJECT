@@ -117,6 +117,13 @@ function createProjectLens(canvas) {
   const names = ['tScene', 'uResolution', 'uDpr', 'uCenter', 'uHalf', 'uAngle', 'uInner', 'uOuter', 'uFlow', 'uDispersion', 'uStrength'];
   const uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]));
   gl.uniform1i(uniforms.tScene, 0);
+  gl.uniform1f(uniforms.uAngle, 62 * Math.PI / 180);
+  gl.uniform1f(uniforms.uDispersion, .45 * .12);
+  let textureWidth = 0;
+  let textureHeight = 0;
+  let viewWidth = 0;
+  let viewHeight = 0;
+  let viewDpr = 0;
 
   return {
     draw(scene, { width, height, dpr, strength }) {
@@ -129,23 +136,27 @@ function createProjectLens(canvas) {
       gl.useProgram(program);
       gl.bindVertexArray(vao);
       gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+      // Allocate storage only on resize; keep the same pixels and mip filtering.
+      if (textureWidth !== scene.width || textureHeight !== scene.height) {
+        textureWidth = scene.width;
+        textureHeight = scene.height;
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, textureWidth, textureHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      }
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, scene);
       gl.generateMipmap(gl.TEXTURE_2D);
-      const halfW = width * .37;
-      const halfH = width * .59;
-      const angle = 62 * Math.PI / 180;
-      const spanW = Math.max(halfW, 1);
-      const spanH = Math.max(halfH, 1);
-      const reach = Math.max(4, .38 * (spanW + spanH) * .5);
-      gl.uniform2f(uniforms.uResolution, width, height);
-      gl.uniform1f(uniforms.uDpr, dpr);
-      gl.uniform2f(uniforms.uCenter, width / 2, height / 2);
-      gl.uniform2f(uniforms.uHalf, halfW, halfH);
-      gl.uniform1f(uniforms.uAngle, angle);
-      gl.uniform1f(uniforms.uInner, reach);
-      gl.uniform1f(uniforms.uOuter, reach * 1.6);
-      gl.uniform1f(uniforms.uFlow, .34 * (spanW + spanH) * .45);
-      gl.uniform1f(uniforms.uDispersion, .45 * .12);
+      if (width !== viewWidth || height !== viewHeight || dpr !== viewDpr) {
+        viewWidth = width; viewHeight = height; viewDpr = dpr;
+        const halfW = width * .37, halfH = width * .59;
+        const spanW = Math.max(halfW, 1), spanH = Math.max(halfH, 1);
+        const reach = Math.max(4, .38 * (spanW + spanH) * .5);
+        gl.uniform2f(uniforms.uResolution, width, height);
+        gl.uniform1f(uniforms.uDpr, dpr);
+        gl.uniform2f(uniforms.uCenter, width / 2, height / 2);
+        gl.uniform2f(uniforms.uHalf, halfW, halfH);
+        gl.uniform1f(uniforms.uInner, reach);
+        gl.uniform1f(uniforms.uOuter, reach * 1.6);
+        gl.uniform1f(uniforms.uFlow, .34 * (spanW + spanH) * .45);
+      }
       gl.uniform1f(uniforms.uStrength, strength);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
